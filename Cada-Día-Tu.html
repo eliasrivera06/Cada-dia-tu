@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cada Día Tú</title>
+<style>
+:root{--bg:#fff8f4;--card:#fbe9df;--ink:#5a2a35;--ac:#b83a5a;--soft:#f6d5d9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:600;margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.th-navidad{--bg:#f7f3ea;--card:#e3efe0;--ink:#1f3d2b;--ac:#b3202a;--soft:#f3d6d6}
+.th-noche{--bg:#141a33;--card:#222b52;--ink:#eef0ff;--ac:#f2c14e;--soft:#2f3a6b}
+.th-crema{--bg:#faf6ee;--card:#efe7d6;--ink:#3a3226;--ac:#6b5a3e;--soft:#e4d9c3}
+body{background:var(--bg)}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 90px}
+.wiz{max-width:460px;margin:8vh auto;padding:0 16px}
+.wiz h1{font-size:30px;margin:6px 0 18px}
+.eb{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+label{display:block;margin:14px 0 6px;font-weight:600;font-size:13px}
+input,textarea,select{width:100%;padding:11px 12px;border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);border-radius:10px;background:color-mix(in srgb,var(--bg) 70%,#fff);}
+textarea{min-height:110px;resize:vertical}
+.btn{border:0;border-radius:999px;padding:11px 20px;background:var(--ac);color:#fff;font-weight:600}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+.btn.noche{color:#141a33}
+.row{display:flex;gap:10px;margin-top:22px}
+.row .btn{flex:1}
+.themes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tc{border:2px solid transparent;border-radius:14px;padding:10px;text-align:center;background:var(--c)}
+.tc.on{border-color:var(--ac)}
+.tc i{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:6px}
+.tc i b{height:22px;border-radius:6px;background:var(--a);opacity:.7}
+.top{font-size:12px;text-align:center;padding:6px;background:var(--soft)}
+.ed{display:grid;grid-template-columns:300px 1fr;gap:20px;margin-top:16px;align-items:start}
+.pn{background:color-mix(in srgb,var(--card) 60%,transparent);border-radius:16px;padding:12px}
+.seg{display:flex;background:var(--soft);border-radius:999px;padding:3px;margin-bottom:8px}
+.seg button{flex:1;border:0;background:none;border-radius:999px;padding:6px}
+.seg .on{background:var(--bg);font-weight:600}
+.g{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:62px;grid-auto-flow:dense;gap:8px;max-height:560px;overflow:auto}
+.c{border:2px solid transparent;border-radius:16px;background:var(--card);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;font-family:Georgia,serif;color:var(--ac)}
+.c .n{font-size:20px;font-weight:700;position:relative}
+.c .e{position:absolute;font-size:30px;opacity:.28}
+.c small{font:11px system-ui;color:var(--ink);opacity:.7;position:relative}
+.c.big{grid:span 2/span 2;grid-column:span 2;grid-row:span 2}.c.big .n{font-size:40px}
+.c.tall{grid-row:span 2}.c.wide{grid-column:span 2}
+.c.sel{border-color:var(--ac)}
+.c.done{background:var(--soft)}
+.simple .c{border-radius:10px}.simple .e{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);background:none;border-radius:10px;padding:7px 11px;font-size:13px}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.ch2 .chip{border-radius:999px}
+details{background:color-mix(in srgb,var(--card) 60%,transparent);border-radius:14px;padding:12px 14px;margin-bottom:16px}
+summary{font-weight:700;cursor:pointer}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;justify-content:center;background:linear-gradient(transparent,var(--bg) 40%);z-index:5}
+.bar .btn{flex:0 1 auto}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+.md{background:var(--bg);border-radius:20px;max-width:480px;width:100%;max-height:88vh;overflow:auto;padding:22px}
+.md img,.md video{max-width:100%;border-radius:12px;display:block;margin:8px auto}
+.paper{background:#fffdf3;color:#3b2f20;padding:18px;border-radius:6px;font-family:"Segoe Script","Bradley Hand",cursive;white-space:pre-wrap;box-shadow:0 2px 8px #0003}
+.lock{opacity:.45}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border-radius:10px;border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);background:none}
+.pz{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;max-width:300px;margin:10px auto}
+.pz div{aspect-ratio:1;background-size:300% 300%;border-radius:4px;border:2px solid transparent}
+.pz .s{border-color:var(--ac)}
+.th{max-width:80px;max-height:60px;border-radius:6px;margin:4px 4px 0 0}
+@media(max-width:760px){.ed{grid-template-columns:1fr}.g{max-height:360px}}
+</style></head><body>
+<div id="app"></div><div id="ov"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let S;try{S=JSON.parse(localStorage.getItem('cdt'))}catch(e){}
+S=S||{step:1,to:'Daleth',from:'Elias',start:'2026-12-01',days:31,hour:'08:00',theme:'rosa',cells:{},sel:1,simple:false,red:{}};
+let M={},saved=true,view='',sim='',P=null,sp=null;
+const TH={rosa:['Rosa romántico','#fbe9df','#b83a5a','th-rosa'],navidad:['Navidad clásica','#e3efe0','#b3202a','th-navidad'],noche:['Noche estrellada','#222b52','#f2c14e','th-noche'],crema:['Minimal crema','#efe7d6','#6b5a3e','th-crema']};
+const F=(k,l,t)=>({k,l,t});
+const T={
+photo:['Foto con pie',[F('img','Foto','file'),F('cap','Pie de foto','text')]],
+gallery:['Galería',[F('imgs','Fotos','files')]],
+video:['Vídeo',[F('vid','Vídeo (solo esta sesión)','vfile'),F('cap','Texto','text')]],
+audio:['Audio o nota de voz',[F('aud','Audio (solo esta sesión)','afile'),F('cap','Texto','text')]],
+spotify:['Spotify (canción o playlist)',[F('url','Enlace','url'),F('cap','Dedicatoria','text')]],
+apple:['Apple Music',[F('url','Enlace','url'),F('cap','Dedicatoria','text')]],
+youtube:['YouTube',[F('url','Enlace','url'),F('cap','Dedicatoria','text')]],
+tiktok:['TikTok',[F('url','Enlace','url'),F('cap','Dedicatoria','text')]],
+letter:['Carta',[F('title','Título','text'),F('body','Tu carta','area')]],
+voucher:['Vale canjeable',[F('title','Vale por…','text'),F('body','Condiciones','area')]],
+quiz:['Quiz de pareja',[F('body','Una pregunta por línea: pregunta | correcta | falsa | falsa','area')]],
+puzzle:['Puzzle con vuestra foto',[F('img','Foto','file')]],
+map:['Mapa de vuestros sitios',[F('body','Un sitio por línea: nombre - recuerdo','area')]],
+reasons:['Razones por las que te quiero',[F('body','Una razón por línea','area')]],
+ba:['Antes y después',[F('a','Antes','file'),F('b','Después','file'),F('cap','Texto','text')]],
+open:['Sobre «Ábrelo cuando…»',[F('title','Ábrelo cuando…','text'),F('body','Mensaje','area')]],
+count:['Cuenta atrás',[F('date','Fecha','date'),F('cap','Texto','text')]],
+gif:['GIF',[F('img','Archivo GIF','gfile'),F('cap','Texto','text')]],
+link:['Enlace con tarjeta',[F('url','Enlace','url'),F('title','Título','text'),F('body','Descripción','area')]]};
+const IDEAS=[['Vale para una cena','voucher',{title:'Vale para una cena'}],['Vale para cancelar un enfado','voucher',{title:'Vale para cancelar un enfado'}],['Razones por las que te quiero','reasons'],['Nuestra primera foto juntos','photo',{cap:'Nuestra primera foto juntos'}],['Audio de buenos días','audio',{cap:'Buenos días'}],['Audio de buenas noches','audio',{cap:'Buenas noches'}],['Vuestra canción','spotify'],['Carta de amor','letter',{title:'Mi carta para ti'}],['¿Cuánto me conoces?','quiz'],['Ábrelo cuando estés triste','open',{title:'Ábrelo cuando estés triste'}],['Foto recreada (antes y después)','ba'],['Cuenta atrás para vernos','count',{cap:'Falta poco para vernos'}],['Nuestros sitios','map']];
+function save(){try{localStorage.setItem('cdt',JSON.stringify(S));saved=true}catch(e){saved=false}const s=$('#st');if(s)s.textContent=saved?'Guardado ✓':'Memoria llena ✗ (usa fotos más pequeñas)'}
+const cell=n=>S.cells[n]||(S.cells[n]={type:'',d:{}});
+const ready=n=>{const c=S.cells[n];return !!(c&&c.type&&Object.values(c.d).some(v=>v&&(!Array.isArray(v)||v.length)))};
+const nReady=()=>{let r=0;for(let i=1;i<=S.days;i++)if(ready(i))r++;return r};
+const sz=n=>n==1||n%10==0?'big':n%7==3?'tall':n%5==1?'wide':'';
+const EM=['❤️','🎁','⭐','✉️','🧦','🔔'];
+function theme(){document.documentElement.className=TH[S.theme][3]}
+function unlockAt(n){const[y,m,d]=S.start.split('-').map(Number),[h,mi]=S.hour.split(':').map(Number);return Date.UTC(y,m-1,d+n-1,h+5,mi)}
+const isOpen=n=>sim?n<=+sim:Date.now()>=unlockAt(n);
+const fmt=n=>new Date(unlockAt(n)-5*36e5).toLocaleString('es-PE',{timeZone:'UTC',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+function grid(f,pv){let h='';for(let n=1;n<=S.days;n++){const lk=pv&&!isOpen(n);h+=`<div class="c ${sz(n)} ${!pv&&S.sel==n?'sel':''} ${!pv&&ready(n)?'done':''} ${lk?'lock':''}" onclick="${f}(${n})"><span class="e">${EM[n%6]}</span><span class="n">${lk?'🔒 ':''}${n}</span>${pv?'':`<small>${S.sel==n?'Editando':ready(n)?'Lista':'Vacío'}</small>`}</div>`}return h}
+function render(){theme();const a=$('#app');
+if(view=='prev')return prev();
+if(S.step==1)a.innerHTML=`<div class="wiz"><div class="eb">Cada Día Tú · Paso 1 de 3</div><h1>¿Para quién es?</h1><label>Nombre de tu pareja</label><input value="${esc(S.to)}" oninput="S.to=this.value;save()"><label>Tu nombre</label><input value="${esc(S.from)}" oninput="S.from=this.value;save()"><div class="row"><button class="btn" onclick="go(2)">Siguiente</button></div></div>`;
+else if(S.step==2)a.innerHTML=`<div class="wiz"><div class="eb">Cada Día Tú · Paso 2 de 3</div><h1>¿Cuándo empieza?</h1><label>Fecha de inicio</label><input type="date" value="${S.start}" oninput="S.start=this.value;save()"><label>Número de días (1 a 31)</label><input type="number" min="1" max="31" value="${S.days}" oninput="S.days=Math.min(31,Math.max(1,+this.value||1));save()"><label>Hora de desbloqueo (Perú, 24 h)</label><input type="time" value="${S.hour}" oninput="S.hour=this.value||'08:00';save()"><div class="row"><button class="btn alt" onclick="go(1)">Atrás</button><button class="btn" onclick="go(3)">Siguiente</button></div></div>`;
+else if(S.step==3)a.innerHTML=`<div class="wiz"><div class="eb">Cada Día Tú · Paso 3 de 3</div><h1>Elige un estilo</h1><div class="themes">${Object.entries(TH).map(([k,v])=>`<div class="tc ${S.theme==k?'on':''}" style="--c:${v[1]};--a:${v[2]};color:${k=='noche'?'#eef0ff':'#3a2a2a'}" onclick="S.theme='${k}';save();render()"><i>${'<b></b>'.repeat(6)}</i>${v[0]}</div>`).join('')}</div><div class="row"><button class="btn alt" onclick="go(2)">Atrás</button><button class="btn" onclick="go(4)">Ir al editor</button></div></div>`;
+else editor()}
+function go(s){S.step=s;save();render()}
+function editor(){const n=S.sel,c=cell(n),t=T[c.type];
+$('#app').innerHTML=`<div class="top">Se guarda solo en este navegador.</div><div class="wrap"><div style="display:flex;justify-content:space-between;align-items:baseline"><h1 style="font-size:30px">Calendario para ${esc(S.to)}</h1><span id="st" style="font-size:13px">Guardado ✓</span></div><div style="font-size:13px;opacity:.7" id="cnt">${nReady()}/${S.days} días listos</div>
+<div class="ed"><div class="pn"><b class="serif">Tus casillas · <span id="cn2">${nReady()}/${S.days}</span> listas</b><div class="seg" style="margin-top:8px"><button class="${S.simple?'':'on'}" onclick="S.simple=false;save();editor()">Decoradas</button><button class="${S.simple?'on':''}" onclick="S.simple=true;save();editor()">Simples</button></div><div style="font-size:12px;opacity:.7;margin-bottom:8px">Solo cambia cómo las ves mientras editas. Tu pareja siempre las verá decoradas.</div><div class="g ${S.simple?'simple':''}" id="grid">${grid('pick',0)}</div></div>
+<div><details><summary>Ajustes del calendario</summary><label>Nombre de tu pareja</label><input value="${esc(S.to)}" oninput="S.to=this.value;save()"><label>Fecha de inicio</label><input type="date" value="${S.start}" oninput="S.start=this.value;save()"><label>Número de días</label><input type="number" min="1" max="31" value="${S.days}" onchange="S.days=Math.min(31,Math.max(1,+this.value||1));save();editor()"><label>Hora de desbloqueo (Perú)</label><input type="time" value="${S.hour}" oninput="S.hour=this.value;save()"><label>Estilo</label><select onchange="S.theme=this.value;save();render()">${Object.entries(TH).map(([k,v])=>`<option value="${k}" ${S.theme==k?'selected':''}>${v[0]}</option>`)}</select></details>
+<h2 style="font-size:26px">Día ${n}</h2><div class="chips">${Object.entries(T).map(([k,v])=>`<button class="chip ${c.type==k?'on':''}" onclick="setT('${k}')">${v[0]}</button>`).join('')}</div>
+${t?`<div>${t[1].map(f=>fld(f,c)).join('')}</div>`:`<div class="eb" style="margin:18px 0 6px">💡 Ideas para este día</div><div class="chips ch2">${IDEAS.map((x,i)=>`<button class="chip" onclick="idea(${i})">${x[0]}</button>`).join('')}</div>`}</div></div></div>
+<div class="bar"><button class="btn alt" onclick="view='prev';render()">👁 Vista previa</button><button class="btn" onclick="share()">Compartir con mi pareja</button></div>`}
+function fld(f,c){const v=c.d[f.k],k=f.k;let i;
+if(f.t=='text'||f.t=='url'||f.t=='date')i=`<input ${f.t=='text'?'':'type="'+(f.t=='url'?'url':'date')+'"'} value="${esc(v)}" oninput="setF('${k}',this.value)">`;
+else if(f.t=='area')i=`<textarea oninput="setF('${k}',this.value)">${esc(v)}</textarea>`;
+else if(f.t=='file'||f.t=='gfile')i=`<input type="file" accept="image/*" onchange="up('${k}',this,${f.t=='gfile'?2:0})">${v?`<img class="th" src="${v}">`:''}`;
+else if(f.t=='files')i=`<input type="file" accept="image/*" multiple onchange="up('${k}',this,1)">${(v||[]).map(x=>`<img class="th" src="${x}">`).join('')}`;
+else i=`<input type="file" accept="${f.t=='vfile'?'video':'audio'}/*" onchange="upM('${k}',this)">${v?'<div style="font-size:12px">✓ Archivo cargado</div>':''}`;
+return `<label>${f.l}</label>${i}`}
+function pick(n){S.sel=n;save();editor()}
+function setT(k){const c=cell(S.sel);if(c.type!=k){c.type=k;c.d={}}save();editor()}
+function idea(i){const x=IDEAS[i],c=cell(S.sel);c.type=x[1];c.d={...(x[2]||{})};save();editor()}
+function setF(k,v){cell(S.sel).d[k]=v;save();cnt()}
+function cnt(){$('#cnt').textContent=nReady()+'/'+S.days+' días listos';$('#cn2').textContent=nReady()+'/'+S.days;$('#grid').innerHTML=grid('pick',0)}
+function rd(f,raw){return new Promise(r=>{const x=new FileReader;x.onload=()=>{if(raw)return r(x.result);const im=new Image;im.onload=()=>{const s=Math.min(1,640/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=im.width*s;cv.height=im.height*s;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);r(cv.toDataURL('image/jpeg',.72))};im.src=x.result};x.readAsDataURL(f)})}
+async function up(k,el,m){const c=cell(S.sel);if(m==1)c.d[k]=await Promise.all([...el.files].map(f=>rd(f)));else if(el.files[0])c.d[k]=await rd(el.files[0],m==2);save();editor()}
+function upM(k,el){if(!el.files[0])return;M[S.sel+k]=URL.createObjectURL(el.files[0]);cell(S.sel).d[k]='1';save();editor()}
+function share(){$('#ov').innerHTML=`<div class="ov" onclick="this.remove()"><div class="md" onclick="event.stopPropagation()"><h2>Compartir</h2><p>Esta versión funciona sin servidor: tu calendario vive en este navegador. Para enviarle un enlace único a ${esc(S.to)} hace falta publicarlo con un backend (por ejemplo Firebase o Supabase) que guarde los datos y haga el bloqueo por fecha.</p><p>Mientras tanto, usa la vista previa para probar cómo se abre cada día.</p><div class="row"><button class="btn" onclick="$('#ov').innerHTML='';view='prev';render()">Ver vista previa</button></div></div></div>`}
+function prev(){$('#app').innerHTML=`<div class="wrap"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><button class="btn alt" onclick="view='';sim='';render()">← Volver al editor</button><select style="width:auto" onchange="sim=this.value;prev()"><option value="">Hoy (real)</option>${Array.from({length:S.days},(_,i)=>`<option value="${i+1}" ${sim==i+1?'selected':''}>Simular día ${i+1}</option>`)}</select></div><div style="text-align:center;margin:24px 0"><div class="eb">De ${esc(S.from)}</div><h1 style="font-size:34px">Para ${esc(S.to)}</h1><div style="opacity:.7">Una casilla al día, ni una antes.</div></div><div class="g" style="grid-auto-rows:74px;max-height:none">${grid('openDay',1)}</div></div>`}
+function openDay(n){const c=S.cells[n];let b;
+if(!isOpen(n))b=`<h2>Día ${n}</h2><p>🔒 Aún no. Se abre el ${fmt(n)} (hora Perú).</p>`;
+else if(!ready(n))b=`<h2>Día ${n}</h2><p>Esta casilla aún está en preparación 💌</p>`;
+else b=`<h2>Día ${n}</h2>`+body(n,c);
+$('#ov').innerHTML=`<div class="ov" onclick="this.remove()"><div class="md" onclick="event.stopPropagation()">${b}<div class="row"><button class="btn alt" onclick="$('#ov').innerHTML=''">Cerrar</button></div></div></div>`;if(c&&c.type=='puzzle'&&isOpen(n))pzInit(n)}
+const cap=d=>d.cap?`<p>${esc(d.cap)}</p>`:'';
+function body(n,c){const d=c.d,t=c.type;
+if(t=='photo'||t=='gif')return `<img src="${d.img}">${cap(d)}`;
+if(t=='gallery')return (d.imgs||[]).map(x=>`<img src="${x}">`).join('');
+if(t=='video')return M[n+'vid']?`<video controls src="${M[n+'vid']}"></video>${cap(d)}`:'<p>El vídeo no está disponible (se pierde al recargar sin servidor).</p>';
+if(t=='audio')return M[n+'aud']?`<audio controls style="width:100%" src="${M[n+'aud']}"></audio>${cap(d)}`:'<p>El audio no está disponible (se pierde al recargar sin servidor).</p>';
+if(['spotify','apple','youtube','tiktok'].includes(t))return `${cap(d)}<p><a class="btn" style="display:inline-block;text-decoration:none" target="_blank" rel="noopener" href="${esc(d.url)}">▶ Escuchar: ${T[t][0]}</a></p>`;
+if(t=='letter')return `<h3>${esc(d.title)}</h3><div class="paper">${esc(d.body)}</div>`;
+if(t=='open')return `<h3>✉️ ${esc(d.title)}</h3><div class="paper">${esc(d.body)}</div>`;
+if(t=='voucher')return `<h3>🎟 ${esc(d.title)}</h3><p>${esc(d.body)}</p><button class="btn" onclick="S.red[${n}]=1;save();openDay(${n})">${S.red[n]?'✓ Canjeado':'Canjear vale'}</button>`;
+if(t=='reasons')return `<ol>${(d.body||'').split('\n').filter(x=>x.trim()).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`;
+if(t=='map')return (d.body||'').split('\n').filter(x=>x.trim()).map(x=>{const[a,...r]=x.split(' - ');return `<p>📍 <b>${esc(a)}</b>${r.length?'<br>'+esc(r.join(' - ')):''}</p>`}).join('');
+if(t=='count'){const D=Math.ceil((new Date(d.date+'T00:00:00-05:00')-Date.now())/864e5);return `<h3 style="font-size:46px;text-align:center">${D>0?D:0}</h3><p style="text-align:center">${D>0?'días':'¡Hoy es el día!'}</p>${cap(d)}`}
+if(t=='link')return `<h3>${esc(d.title)}</h3><p>${esc(d.body)}</p><a class="btn" style="text-decoration:none" target="_blank" rel="noopener" href="${esc(d.url)}">Abrir enlace</a>`;
+if(t=='ba')return `<img id="ba" src="${d.a}" onclick="this.src=this.dataset.f?'${d.a}':'${d.b}';this.dataset.f=this.dataset.f?'':1"><p style="text-align:center;font-size:12px">Toca la foto para cambiar</p>${cap(d)}`;
+if(t=='quiz')return (d.body||'').split('\n').filter(x=>x.includes('|')).map((x,qi)=>{const[q,...o]=x.split('|').map(s=>s.trim());return `<p><b>${esc(q)}</b></p>${o.map((a,i)=>({a,i})).sort(()=>Math.random()-.5).map(z=>`<button class="opt" onclick="this.textContent+='${z.i?' ✗':' ✓'}'">${esc(z.a)}</button>`).join('')}`}).join('');
+if(t=='puzzle')return `<p>Toca dos piezas para intercambiarlas.</p><div class="pz" id="pz"></div><p id="pzm" style="text-align:center"></p>`;return ''}
+function pzInit(n){P=[0,1,2,3,4,5,6,7,8].sort(()=>Math.random()-.5);sp=null;pzR(n)}
+function pzR(n){$('#pz').innerHTML=P.map((v,i)=>`<div class="${sp===i?'s':''}" style="background-image:url(${S.cells[n].d.img});background-position:${(v%3)*50}% ${Math.floor(v/3)*50}%" onclick="pzC(${i},${n})"></div>`).join('')}
+function pzC(i,n){if(sp===null)sp=i;else{[P[i],P[sp]]=[P[sp],P[i]];sp=null}pzR(n);if(P.every((v,i)=>v==i))$('#pzm').textContent='¡Lo lograste! 💖'}
+render();
+</script></body></html>
